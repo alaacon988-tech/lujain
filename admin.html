@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لجين — لوحة الطلبيات</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f8;--ink:#1d1416;--soft:#6d5a5f;--card:#fff;--line:#efdfe4;--deep:#0c0a0a;--acc:#e2457c;--acc-d:#c22d63;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo",system-ui,sans-serif}
+h1,h2{font-family:"El Messiri","Cairo",serif;margin:0;line-height:1.2}
+header{background:var(--deep);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+button,input,select{font:16px "Cairo",sans-serif}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--acc-d)}.btn.g{background:transparent;border:1px solid #ffffff55}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#login{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px}
+#login input{width:100%}
+.msg{color:var(--err);font-weight:700;font-size:14px;min-height:1.4em;margin:0}
+#app{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+.tools label{display:grid;gap:2px;font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats button{background:var(--deep);color:#fff;border:2px solid transparent;border-radius:18px;padding:12px 16px;text-align:start;cursor:pointer}
+.stats button.on{border-color:var(--acc)}
+.stats b{display:block;font:800 30px/1.1 "Cairo";color:#ffbfd3}.stats span{font-size:14px;color:#cfc8c2}
+.tb{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-size:13px;color:var(--soft)}
+td small{display:block;color:var(--soft)}
+.l{direction:ltr;unicode-bidi:plaintext;white-space:nowrap;font-weight:700}
+td a{color:var(--acc-d);font-weight:700}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}thead{display:none}tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none}td>span{text-align:end}}
+</style>
+</head>
+<body>
+<header><h1>لجين — لوحة الطلبيات</h1><button class="btn g" id="out" hidden>خروج</button></header>
+<form id="login">
+  <h2>دخول المسؤول</h2>
+  <label for="pw">كلمة السر</label>
+  <input id="pw" type="password" autocomplete="current-password" maxlength="200">
+  <p class="msg" id="lmsg" role="alert"></p>
+  <button class="btn" id="go">دخول</button>
+</form>
+<div class="wrap" id="app">
+  <div class="tools">
+    <label>اسمك (بيتسجل مع كل تأكيد)<input id="who" maxlength="30" autocomplete="name"></label>
+    <label>بحث<input id="q" type="search" placeholder="محل، رقم طلب، موبايل"></label>
+    <button class="btn" id="ref" type="button">تحديث</button>
+    <p class="msg" id="amsg" role="alert"></p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tb"><table>
+    <thead><tr><th>رقم الطلب</th><th>الوقت</th><th>المحل</th><th>العنوان</th><th>الكمية</th><th>ملاحظات</th><th>الحالة</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table><div class="empty" id="empty" hidden>لا توجد طلبيات.</div></div>
+</div>
+<script>
+/* اتصال بخادم الطلبيات على جوجل من صفحة مستضافة خارجه */
+{
+const API = "https://script.google.com/macros/s/AKfycbxAU25K6rk5zlHbaeTczZTiPJ5JPOM1E2CfQy-ZmGsXFev51qthG9WUdo4y0S3VG1NoYQ/exec";
+const mk = () => { let ok = () => {}, bad = () => {}; const o = new Proxy({}, { get: (t, k) => k === "withSuccessHandler" ? f => { ok = f; return o; } : k === "withFailureHandler" ? f => { bad = f; return o; } : (...args) => { fetch(API, { method: "POST", body: JSON.stringify({ fn: k, args }), credentials: "omit" }).then(r => r.json()).then(r => ok(r), e => bad(e)); } }); return o; };
+window.google = { script: { get run() { return mk(); } } };
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST = ["جديدة","مؤكدة","مسلَّمة","ملغاة"];
+const ss = { get: k => { try { return sessionStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
+let token = ss.get("lj-t"), rows = [], filter = "";
+try { $("who").value = localStorage.getItem("lj-who") || ""; } catch (e) {}
+const run = (fn, args, ok) => google.script.run.withSuccessHandler(ok).withFailureHandler(() => { $("amsg").textContent = "تعذّر الاتصال. جرّب تاني."; $("lmsg").textContent = "تعذّر الاتصال. جرّب تاني."; $("go").disabled = false; })[fn](...args);
+const show = on => { $("login").style.display = on ? "none" : "grid"; $("app").style.display = on ? "block" : "none"; $("out").hidden = !on; };
+const expired = r => { if (r && r.auth) { token = ""; ss.set("lj-t", ""); show(false); $("lmsg").textContent = "انتهت الجلسة. ادخل من جديد."; return true; } return false; };
+
+const render = () => {
+  const cnt = s => rows.filter(r => r[12] === s).length;
+  $("stats").innerHTML = ST.map(s => `<button type="button" data-f="${s}" class="${filter === s ? "on" : ""}"><b>${cnt(s)}</b><span>${s}</span></button>`).join("");
+  const q = $("q").value.trim();
+  const list = rows.filter(r => (!filter || r[12] === filter) && (!q || [r[0], r[2], r[4], r[5]].join(" ").includes(q)));
+  $("empty").hidden = list.length > 0;
+  $("rows").innerHTML = list.map(r => {
+    const wa = /^01\d{9}$/.test(r[4]) ? "https://wa.me/2" + r[4] : "";
+    return `<tr>
+    <td data-l="رقم الطلب"><span class="l">${esc(r[0])}</span></td>
+    <td data-l="الوقت"><span>${esc(r[1])}${r[7] ? `<small>استلام: ${esc(r[7])}</small>` : ""}</span></td>
+    <td data-l="المحل"><span>${esc(r[2])}${r[3] ? `<small>${esc(r[3])}</small>` : ""}<small>${wa ? `<a href="${wa}" target="_blank" rel="noopener" class="l">${esc(r[4])}</a>` : esc(r[4])}</small></span></td>
+    <td data-l="العنوان"><span>${esc(r[5])}<small>${esc(r[6])}</small></span></td>
+    <td data-l="الكمية"><span><b>${esc(r[10])} كرتونة</b><small>فراولة ${esc(r[8])} · شوكولاتة ${esc(r[9])}</small></span></td>
+    <td data-l="ملاحظات"><span>${esc(r[11])}</span></td>
+    <td data-l="الحالة"><span><select data-id="${esc(r[0])}" aria-label="حالة الطلب">${ST.map(s => `<option${s === r[12] ? " selected" : ""}>${s}</option>`).join("")}</select>${r[13] ? `<small>${esc(r[13])} · ${esc(r[14])}</small>` : ""}</span></td></tr>`; }).join("");
+};
+const refresh = () => { $("amsg").textContent = ""; run("listOrders", [token], r => { if (expired(r)) return; rows = (r && r.rows) || []; show(true); render(); }); };
+
+$("login").addEventListener("submit", e => {
+  e.preventDefault(); $("lmsg").textContent = ""; $("go").disabled = true;
+  const pw = $("pw").value;
+  run("login", [pw], r => {
+    $("go").disabled = false; $("pw").value = "";
+    if (r && r.setup) {
+      if (pw.length < 10) { $("lmsg").textContent = "أول مرة: اكتب كلمة سر جديدة من 10 خانات على الأقل واضغط دخول."; return; }
+      $("go").disabled = true;
+      run("setFirstPassword", [pw], s => { $("go").disabled = false; $("lmsg").textContent = s && s.ok ? "تم حفظ كلمة السر. اكتبها تاني للدخول." : ((s && s.msg) || "ما اتحفظتش."); });
+      return;
+    }
+    if (!r || !r.ok) { $("lmsg").textContent = (r && r.msg) || "تعذّر الدخول."; return; }
+    token = r.token; ss.set("lj-t", token); refresh();
+  });
+});
+$("out").addEventListener("click", () => { run("logout", [token], () => {}); token = ""; ss.set("lj-t", ""); rows = []; $("rows").innerHTML = ""; show(false); });
+$("ref").addEventListener("click", refresh);
+$("q").addEventListener("input", render);
+$("who").addEventListener("change", () => { try { localStorage.setItem("lj-who", $("who").value.trim()); } catch (e) {} });
+$("stats").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filter = filter === b.dataset.f ? "" : b.dataset.f; render(); } });
+$("rows").addEventListener("change", e => {
+  const s = e.target; if (!s.dataset.id) return;
+  const who = $("who").value.trim();
+  if (who.length < 2) { $("amsg").textContent = "اكتب اسمك أول عشان يتسجل مين أكّد."; $("who").focus(); render(); return; }
+  s.disabled = true;
+  run("setStatus", [token, s.dataset.id, s.value, who], r => { if (expired(r)) return; if (!r || !r.ok) $("amsg").textContent = (r && r.msg) || "ما اتحفظش."; refresh(); });
+});
+if (token) refresh();
+}
+</script>
+</body>
+</html>

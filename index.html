@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ميني سويس رول أيسولا من لجين: طلبيات الجملة للمحلات والموزعين في مصر.">
+<link rel="icon" href="logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لجين — طلبيات الجملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff6f8;--ink:#2a1218;--soft:#7a5c65;--card:#fff;--line:#f3dbe2;--deep:#17090e;--pink:#e2457c;--pink-d:#c22d63;--pink-l:#ffd3e0;--wa:#1fa855;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo img{width:42px;height:42px}
+.logo b{font-weight:900;font-size:21px;line-height:1}
+.logo small{display:block;font-size:11px;color:#cdbfc4;letter-spacing:.03em}
+.hwa{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff40;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo.png" alt="شعار لجين" width="42" height="42"><span><b>لجين</b><small>Bakery &amp; Sweets</small></span></a>
+    <a class="hwa" id="hwa" href="#order">اطلب الآن</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#17090e 6%,#17090ee6 30%,#17090e66 55%,#17090e00 78%)}
+.hero .in{position:relative;min-height:min(74vh,600px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 26px}
+.kick{display:inline-block;align-self:flex-start;background:var(--pink);color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+.hero h1{font-weight:900;font-size:clamp(34px,9vw,54px);line-height:1.12}
+.hero h1 span{color:var(--pink-l)}
+.hero p{font-size:16.5px;color:#f1e3e7;margin:8px 0 16px;max-width:34ch}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--pink);color:#fff;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 10px 26px #e2457c66;align-self:flex-start;animation:up .6s ease both}
+.cta:hover{background:var(--pink-d)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:860px){.hero .ph{inset:0 auto 0 0;width:46%}.hero .ph::after{background:linear-gradient(to left,#17090e 0,#17090e00 45%)}.hero .in{min-height:480px;justify-content:center;padding:40px 0;max-width:52%}}
+</style>
+<section class="hero" id="top">
+  <div class="ph"><img src="hero.jpg" alt="كرتونة ميني سويس رول أيسولا بكريمة الفراولة" width="608" height="730"></div>
+  <div class="wrap"><div class="in">
+    <span class="kick">صناعة مصرية · جملة فقط</span>
+    <h1>ميني سويس رول <span>أيسولا</span></h1>
+    <p>للمحلات والموزعين في كل محافظات مصر. اطلب بالكرتونة في أقل من دقيقة.</p>
+    <a class="cta" href="#order">اطلب الآن</a>
+  </div></div>
+</section>
+
+<style>
+.stats{background:var(--pink);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats div{padding:12px 6px;text-align:center;border-inline-start:1px solid #ffffff33}
+.stats div:first-child{border:0}
+.stats b{display:block;font-weight:900;font-size:30px;line-height:1.1}
+.stats span{font-size:13px;font-weight:600}
+</style>
+<section class="stats" aria-label="معلومات المنتج">
+  <div class="wrap">
+    <div><b>٤</b><span>قطع في الكيس</span></div>
+    <div><b>٢٤</b><span>كيس في الكرتونة</span></div>
+    <div><b>٢</b><span>فراولة وشوكولاتة</span></div>
+  </div>
+</section>
+
+<style>
+.order{padding:26px 0 22px;scroll-margin-top:8px}
+.order h2{font-weight:900;font-size:clamp(26px,6vw,34px);line-height:1.2}
+.sub{color:var(--soft);font-size:14.5px;margin:2px 0 14px}
+.grid{display:grid;gap:14px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:20px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 6px 20px #e2457c12}
+.fl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fl:first-child{border-top:0;padding-top:2px}
+.fl:last-child{padding-bottom:2px}
+.th{width:76px;height:76px;border-radius:16px;overflow:hidden;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fbe4d2;text-align:center;line-height:1.2;background:linear-gradient(140deg,#3a1c10,#7a4322)}
+.th img{width:100%;height:100%;object-fit:cover}
+.fl h3{font-weight:800;font-size:17px;line-height:1.3}
+.fl h3 small{display:block;font-weight:600;font-size:12.5px;color:var(--soft)}
+.row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.qty button{width:40px;height:40px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-weight:900;font-size:22px;line-height:1;cursor:pointer}
+.qty button[data-d="-1"]{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.qty input{width:58px;height:40px;text-align:center;border:0;background:transparent;font-weight:900;font-size:19px;padding:0}
+.unit{font-size:13px;color:var(--soft);font-weight:700}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips button{flex:1;min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer;padding:0 4px}
+.chips button:hover{border-color:var(--pink);color:var(--pink-d)}
+.fl.on .th{box-shadow:0 0 0 3px var(--pink)}
+.bump{animation:bump .25s ease}
+@keyframes bump{50%{transform:scale(1.25)}}
+form{display:grid;gap:10px}
+form h3{font-weight:900;font-size:20px}
+label{display:grid;gap:3px;font-weight:700;font-size:13.5px}
+label em{font-style:normal;color:var(--pink)}
+form input,form select,form textarea{font-size:16px;padding:9px 12px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+details{border:1px dashed var(--line);border-radius:12px;padding:0 12px}
+summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--soft);padding:11px 0;list-style-position:inside}
+details[open]{padding-bottom:12px}
+details .in{display:grid;gap:10px}
+.bad{border-color:var(--err)!important;background:#fff0ef!important}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--deep);color:#fff;border-radius:14px;padding:10px 14px}
+.sum span{font-size:13.5px;color:#e6d3d9}
+.sum b{font-weight:900;font-size:20px;color:var(--pink-l)}
+.send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:999px;background:var(--wa);color:#fff;font-weight:900;font-size:18px;text-decoration:none}
+.send:hover{background:#178a45}
+.err{color:var(--err);font-weight:800;font-size:14px;min-height:1.2em}
+.ok{display:none;background:#e8f7ee;border:1px solid var(--wa);border-radius:14px;padding:10px 14px;font-weight:800}
+.ok.show{display:block}
+.ok small{display:block;font-weight:400;color:var(--soft)}
+.keep{font-size:12.5px;color:var(--soft)}
+.keep button{background:none;border:0;padding:6px 2px;color:var(--pink-d);font-weight:700;font-size:12.5px;text-decoration:underline;cursor:pointer}
+.pre{display:none;background:var(--bg);border:1px dashed var(--pink);border-radius:14px;padding:12px}
+.pre.show{display:block}
+.pre p{font-size:13.5px;font-weight:800;margin-bottom:6px}
+.pre pre{white-space:pre-wrap;font:14px/1.7 "Cairo",sans-serif;margin:0 0 10px}
+.pre button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+</style>
+<section class="order" id="order">
+  <div class="wrap">
+    <h2>اطلب بالكرتونة</h2>
+    <p class="sub">السعر حسب الكمية، وبنأكد معاك على واتساب.</p>
+    <div class="grid">
+      <div class="box" id="prods"></div>
+      <form class="box" id="f" novalidate>
+        <h3>بيانات المحل</h3>
+        <label><span>اسم المحل <em>*</em></span><input id="shop" maxlength="60" autocomplete="organization"></label>
+        <div class="two">
+          <label><span>رقم الموبايل <em>*</em></span><input id="phone" maxlength="20" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx"></label>
+          <label><span>المحافظة <em>*</em></span><select id="gov"><option value="">اختار</option></select></label>
+        </div>
+        <label><span>العنوان <em>*</em></span><input id="addr" maxlength="140" autocomplete="street-address" placeholder="المنطقة، الشارع، علامة مميزة"></label>
+        <details>
+          <summary>تفاصيل إضافية (اختياري)</summary>
+          <div class="in">
+            <div class="two">
+              <label>اسم المسؤول<input id="person" maxlength="40" autocomplete="name"></label>
+              <label>يوم الاستلام<input id="day" type="date"></label>
+            </div>
+            <label>ملاحظات<textarea id="notes" maxlength="300" placeholder="طلب خاص بالتوصيل، أو حابب تكون وكيل أو موزّع"></textarea></label>
+          </div>
+        </details>
+        <div class="sum"><span id="sumT">لسه ما اخترتش كمية</span><b id="sumN">٠ كرتونة</b></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="ok" id="ok" role="status"></div>
+        <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>أرسل الطلب على واتساب</a>
+        <p class="keep">بنحفظ بيانات محلك على جهازك للطلب الجاي. <button type="button" id="wipe">امسح بياناتي</button></p>
+        <div class="pre" id="pre">
+          <p id="preT">نص الرسالة</p>
+          <pre id="preM"></pre>
+          <button type="button" id="copy">نسخ الرسالة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{padding:6px 0 30px}
+.gal h2{font-weight:900;font-size:22px;margin-bottom:10px}
+.scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll img{flex:none;width:72%;max-width:340px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;scroll-snap-align:start;border:1px solid var(--line)}
+</style>
+<section class="gal">
+  <div class="wrap">
+    <h2>شوف المنتج</h2>
+    <div class="scroll" tabindex="0" aria-label="صور المنتج">
+      <img src="carton.jpg" alt="كرتونة أيسولا من فوق" loading="lazy" width="640" height="600">
+      <img src="packs.jpg" alt="أكياس أيسولا داخل الكرتونة" loading="lazy" width="640" height="529">
+      <img src="hero.jpg" alt="الكرتونة مفتوحة" loading="lazy" width="608" height="730">
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#d9c9ce;padding:20px 0 96px;font-size:13.5px}
+footer .wrap{display:flex;align-items:center;gap:12px}
+footer img{width:52px;height:52px}
+footer b{display:block;color:#fff;font-weight:900;font-size:17px}
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--deep);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -8px 24px #0006;transform:translateY(110%);transition:transform .25s ease}
+.bar.show{transform:none}
+.bar div{line-height:1.25}
+.bar b{display:block;font-weight:900;font-size:18px;color:var(--pink-l)}
+.bar span{font-size:12.5px;color:#e6d3d9}
+.bar button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--wa);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+@media(min-width:860px){footer{padding-bottom:20px}.bar{display:none}}
+</style>
+<footer>
+  <div class="wrap"><img src="logo.png" alt="" width="52" height="52"><div><b>مخبز لجين</b><span id="fwa">بيع بالجملة للمحلات والموزعين</span></div></div>
+</footer>
+<div class="bar" id="bar"><div><b id="barN"></b><span id="barT"></span></div><button type="button" id="barGo">إرسال الطلب</button></div>
+
+<script>
+/* اتصال بخادم الطلبيات على جوجل من صفحة مستضافة خارجه */
+{
+const API = "https://script.google.com/macros/s/AKfycbxAU25K6rk5zlHbaeTczZTiPJ5JPOM1E2CfQy-ZmGsXFev51qthG9WUdo4y0S3VG1NoYQ/exec";
+const mk = () => { let ok = () => {}, bad = () => {}; const o = new Proxy({}, { get: (t, k) => k === "withSuccessHandler" ? f => { ok = f; return o; } : k === "withFailureHandler" ? f => { bad = f; return o; } : (...args) => { fetch(API, { method: "POST", body: JSON.stringify({ fn: k, args }), credentials: "omit" }).then(r => r.json()).then(r => ok(r), e => bad(e)); } }); return o; };
+window.google = { script: { get run() { return mk(); } } };
+}
+</script>
+<script>
+{
+/* ===== الإعدادات: غيّر هون بس ===== */
+const CFG = {
+  shop: "لجين",
+  wa: "201004600563",   // رقم الواتساب بصيغة دولية بدون +
+  unit: "كرتونة", perUnit: 24, maxQty: 5000,
+  products: [
+    { id: "aysola", name: "كريمة الفراولة", full: "أيسولا بكريمة الفراولة", en: "Strawberry Cream", img: "carton.jpg", quick: [5, 10, 25, 50] },
+    { id: "choco", name: "كريمة الشوكولاتة", full: "أيسولا بكريمة الشوكولاتة", en: "Chocolate Cream", img: "", quick: [5, 10, 25, 50] }
+  ]
+};
+const GOVS = ["القاهرة","الجيزة","الإسكندرية","القليوبية","الدقهلية","الشرقية","الغربية","المنوفية","البحيرة","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits = s => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const pad = n => String(n).padStart(2, "0");
+const qty = {};
+CFG.products.forEach(p => qty[p.id] = 0);
+
+$("prods").innerHTML = CFG.products.map(p => `
+  <div class="fl" id="card-${p.id}">
+    <div class="th">${p.img ? `<img src="${p.img}" alt="${esc(p.full)}">` : "شوكولاتة"}</div>
+    <div>
+      <h3>${esc(p.name)}<small>${esc(p.en)}</small></h3>
+      <div class="row">
+        <div class="qty">
+          <button type="button" data-id="${p.id}" data-d="1" aria-label="زيادة ${esc(p.name)}">+</button>
+          <input type="text" inputmode="numeric" id="q-${p.id}" value="0" aria-label="عدد كراتين ${esc(p.name)}" autocomplete="off">
+          <button type="button" data-id="${p.id}" data-d="-1" aria-label="تقليل ${esc(p.name)}">−</button>
+        </div>
+        <span class="unit">${esc(CFG.unit)}</span>
+      </div>
+      <div class="chips">${p.quick.map(n => `<button type="button" data-id="${p.id}" data-set="${n}">${n}</button>`).join("")}</div>
+    </div>
+  </div>`).join("");
+
+$("gov").insertAdjacentHTML("beforeend", GOVS.map(g => `<option>${g}</option>`).join(""));
+const now = new Date();
+$("day").min = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+const total = () => CFG.products.reduce((a, p) => a + qty[p.id], 0);
+const renderSum = () => {
+  const t = total();
+  const parts = CFG.products.filter(p => qty[p.id] > 0).map(p => p.name.replace("كريمة ", "") + " " + ar(qty[p.id]));
+  $("sumT").textContent = t ? parts.join(" · ") : "لسه ما اخترتش كمية";
+  $("sumN").textContent = ar(t) + " " + CFG.unit;
+  $("barN").textContent = ar(t) + " " + CFG.unit;
+  $("barT").textContent = ar(t * CFG.perUnit) + " كيس";
+  showBar();
+};
+const setQ = (id, v, keepText) => {
+  v = Math.max(0, Math.min(CFG.maxQty, parseInt(digits(v), 10) || 0));
+  qty[id] = v;
+  const inp = $("q-" + id);
+  if (!keepText) { inp.value = v; inp.classList.remove("bump"); void inp.offsetWidth; inp.classList.add("bump"); }
+  $("card-" + id).classList.toggle("on", v > 0);
+  $("ok").classList.remove("show");
+  renderSum();
+};
+
+$("prods").addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  if (b.dataset.set) setQ(b.dataset.id, b.dataset.set);
+  else setQ(b.dataset.id, qty[b.dataset.id] + Number(b.dataset.d));
+});
+$("prods").addEventListener("input", e => { if (e.target.id.startsWith("q-")) setQ(e.target.id.slice(2), e.target.value, true); });
+$("prods").addEventListener("focusout", e => { if (e.target.id.startsWith("q-")) e.target.value = qty[e.target.id.slice(2)]; });
+$("prods").addEventListener("focusin", e => { if (e.target.id.startsWith("q-")) e.target.select(); });
+
+/* تنقية رقم الموبايل المصري: بيقبل أرقام عربية و +20 */
+const normPhone = raw => {
+  let d = digits(raw).replace(/\D/g, "");
+  if (d.startsWith("0020")) d = d.slice(4); else if (d.startsWith("20") && d.length === 12) d = d.slice(2);
+  if (d.length === 10 && d[0] === "1") d = "0" + d;
+  return d;
+};
+const phoneOk = d => /^01[0125]\d{8}$/.test(d);
+
+const FIELDS = ["shop","person","phone","gov","addr"];
+const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const saved = load("lujain-shop", {});
+FIELDS.forEach(k => { if (typeof saved[k] === "string") $(k).value = saved[k]; });
+$("f").addEventListener("input", e => { e.target.classList.remove("bad"); $("err").textContent = ""; $("ok").classList.remove("show"); });
+
+const v = k => $(k).value.trim().replace(/\s+/g, " ");
+const fmtDay = d => d ? d.split("-").reverse().join("/") : "";
+const buildMsg = id => {
+  const t = total();
+  const lines = ["طلبية جملة جديدة — " + CFG.shop, "رقم الطلب: " + id, "", "المحل: " + v("shop")];
+  if (v("person")) lines.push("المسؤول: " + v("person"));
+  lines.push("الموبايل: " + normPhone($("phone").value), "المحافظة: " + v("gov"), "العنوان: " + v("addr"));
+  if ($("day").value) lines.push("يوم الاستلام المفضّل: " + fmtDay($("day").value));
+  lines.push("", "الأصناف:");
+  CFG.products.forEach(p => { if (qty[p.id] > 0) lines.push("• " + p.full + ": " + qty[p.id] + " " + CFG.unit); });
+  lines.push("المجموع: " + t + " " + CFG.unit + " (" + t * CFG.perUnit + " كيس)");
+  if (v("notes")) lines.push("", "ملاحظات: " + v("notes"));
+  return lines.join("\n");
+};
+const newId = () => { const d = new Date(); return "LJ-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + Date.now().toString(36).slice(-4).toUpperCase(); };
+
+/* إرسال الطلب للجدول عند التشغيل على الخادم، مع إعادة المحاولة لو النت قطع */
+const flush = () => {
+  if (typeof google === "undefined" || !google.script) return;
+  load("lujain-pending", []).filter(p => p && typeof p.id === "string").slice(0, 10).forEach(p => {
+    google.script.run.withSuccessHandler(r => {
+      if (r && r.final) save("lujain-pending", load("lujain-pending", []).filter(x => x.id !== p.id));
+    }).withFailureHandler(() => {}).submitOrder(p);
+  });
+};
+const enqueue = p => { const l = load("lujain-pending", []); l.push(p); save("lujain-pending", l.slice(-10)); flush(); };
+flush();
+addEventListener("online", flush);
+
+let last = { sig: "", id: "" };
+$("send").addEventListener("click", e => {
+  const err = $("err"), fail = (msg, el) => { e.preventDefault(); err.textContent = msg; if (el) { el.classList.add("bad"); el.focus(); } else err.scrollIntoView({ block: "center" }); };
+  err.textContent = "";
+  if (total() < 1) { fail("اختار عدد الكراتين أول."); $("prods").scrollIntoView({ block: "center" }); return; }
+  for (const [k, n] of [["shop","اسم المحل"],["phone","رقم الموبايل"],["gov","المحافظة"],["addr","العنوان"]]) if (!v(k)) return fail("ناقص: " + n, $(k));
+  const ph = normPhone($("phone").value);
+  if (!phoneOk(ph)) return fail("رقم الموبايل مش مظبوط. لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.", $("phone"));
+  if (v("addr").length < 6) return fail("اكتب العنوان بتفصيل أكتر عشان التوصيل.", $("addr"));
+  if ($("day").value && $("day").value < $("day").min) { $("day").closest("details").open = true; return fail("يوم الاستلام لازم يكون النهارده أو بعده.", $("day")); }
+  $("phone").value = ph;
+  const o = {}; FIELDS.forEach(k => o[k] = v(k)); save("lujain-shop", o);
+  const sig = buildMsg("");
+  if (sig !== last.sig) {
+    last = { sig, id: newId() };
+    const q = {}; CFG.products.forEach(p => q[p.id] = qty[p.id]);
+    enqueue({ id: last.id, shop: o.shop, person: o.person, phone: ph, gov: o.gov, addr: o.addr, day: $("day").value, notes: v("notes"), qty: q });
+  } else flush();
+  const msg = buildMsg(last.id);
+  $("preM").textContent = msg;
+  $("ok").textContent = "طلبك رقم " + last.id + " جاهز";
+  $("ok").insertAdjacentHTML("beforeend", "<small>" + (CFG.wa ? "اتفتح واتساب بالرسالة. اضغط إرسال هناك وهنأكد معاك." : "رقم الواتساب لسه ما اتضافش، ودي الرسالة اللي هتوصل.") + "</small>");
+  $("ok").classList.add("show");
+  if (!CFG.wa) { $("pre").classList.add("show"); e.preventDefault(); return; }
+  $("send").href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(msg);
+});
+$("barGo").addEventListener("click", () => $("send").click());
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("preM").textContent); $("copy").textContent = "اتنسخت ✓"; }
+  catch (x) { $("copy").textContent = "النسخ ما اشتغلش"; }
+});
+$("wipe").addEventListener("click", () => {
+  try { ["lujain-shop","lujain-orders","lujain-pending"].forEach(k => localStorage.removeItem(k)); } catch (x) {}
+  FIELDS.concat(["day","notes"]).forEach(k => $(k).value = "");
+  $("wipe").textContent = "اتمسحت ✓";
+});
+
+/* الشريط السفلي: يظهر لما يكون في كمية وزر الإرسال مش ظاهر */
+let sendSeen = false;
+const showBar = () => $("bar").classList.toggle("show", total() > 0 && !sendSeen);
+const sendWatch = new IntersectionObserver(en => { sendSeen = en[0].isIntersecting; showBar(); });
+sendWatch.observe($("send"));
+
+/* الروابط الداخلية: تمرير بدل تنقل */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.id === "send") return;
+  e.preventDefault();
+  const t = document.getElementById(a.getAttribute("href").slice(1));
+  if (t) t.scrollIntoView();
+});
+
+renderSum();
+}
+</script>
+</body>
+</html>
